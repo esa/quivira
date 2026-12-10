@@ -1,8 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 conda config --set channel_priority strict
-conda install -y heyoka.py numpy scipy
-python -m pip install --no-deps -e .
+conda env update --name quivira --file environment.yml
 
 Push-Location $env:TEMP
 try {

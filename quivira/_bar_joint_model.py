@@ -14,6 +14,7 @@ from ._fix_state import (
             fix_velocity,
         )
 from ._lagrangian_math import build_mass_matrix
+from ._bar_joint_anim import animate_bar_model
 
 class bar:
     """Rigid bar segment with mass, geometric length, and initial pose.
@@ -911,6 +912,77 @@ class bar_joint_model:
             return original_results[0]
 
         return original_results
+
+    def animate(
+        self,
+        trajectory,
+        interval=30,
+        save_animation=False,
+        torque_values=None,
+        force_values=None,
+        pars=None,
+        bar_linewidth=2.5,
+        joint_size=0.11,
+        support_size=0.25,
+        force_length=0.65,
+        torque_radius=0.22,
+        figsize=(9, 7),
+    ):
+        """Animate the model trajectory with the configured loads and display options.
+
+        Args:
+            trajectory (:class:`numpy.ndarray`): State samples to animate.
+
+            interval (:class:`int`, optional): Delay between frames in
+                milliseconds. Default is 30.
+
+            save_animation (:class:`bool`, optional): If ``True``, save the
+                animation as a GIF instead of displaying it. Default is ``False``.
+
+            torque_values (:class:`array-like`, optional): Torque values to show
+                in place of the model's symbolic or numeric loads. Default is
+                ``None``.
+
+            force_values (:class:`array-like`, optional): Force vectors to show
+                in place of the model's symbolic or numeric loads. Default is
+                ``None``.
+
+            pars (:class:`array-like`, optional): Parameter values used to
+                evaluate symbolic model properties. Default is ``None``.
+
+            bar_linewidth (:class:`float`, optional): Bar line width. Default is
+                2.5.
+
+            joint_size (:class:`float`, optional): Joint size relative to the
+                median bar length. Default is 0.11.
+
+            support_size (:class:`float`, optional): Support size relative to the
+                median bar length. Default is 0.25.
+
+            force_length (:class:`float`, optional): Force-arrow length relative
+                to the median bar length. Default is 0.65.
+
+            torque_radius (:class:`float`, optional): Torque-symbol radius
+                relative to the median bar length. Default is 0.22.
+
+            figsize (:class:`tuple`, optional): Figure size in inches. Default is
+                ``(9, 7)``.
+        """
+        return animate_bar_model(
+            self,
+            trajectory,
+            interval=interval,
+            save_animation=save_animation,
+            torque_values=torque_values,
+            force_values=force_values,
+            pars=pars,
+            bar_linewidth=bar_linewidth,
+            joint_size=joint_size,
+            support_size=support_size,
+            force_length=force_length,
+            torque_radius=torque_radius,
+            figsize=figsize,
+        )
 
 # Human-readable model summary
     def __repr__(self):

@@ -4,8 +4,7 @@ set -euo pipefail
 set -x
 
 conda config --set channel_priority strict
-conda install -y -q heyoka.py numpy scipy
-python -m pip install --no-deps -e .
+conda env update --name quivira --file environment.yml
 
 (
     cd "${HOME}"
